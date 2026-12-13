@@ -1,6 +1,3 @@
-// ============================================================
-// CHRONOS — UI (безопасная вставка DOM + video scrub)
-// ============================================================
 'use strict';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -17,15 +14,21 @@ function initVideoScrub() {
     video.pause();
     video.currentTime = 0;
 
+    const isDesktop = window.matchMedia('(min-width: 992px)').matches;
+
     ScrollTrigger.create({
         trigger: '#components',
-        start: 'top center',
-        end: 'bottom top',
+        start: isDesktop ? 'top top' : 'top center',
+        end: isDesktop ? '+=200%' : 'bottom top',
+        pin: isDesktop ? '.components-layout' : false,
+        pinSpacing: true,
         scrub: 1,
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
             const t = self.progress * video.duration;
             if (!isNaN(t) && isFinite(t)) video.currentTime = t;
-            if (self.progress > 0.4) {
+
+            if (self.progress > 0.35) {
                 partLabels.classList.add('visible');
                 partLabelItems.forEach((l, i) => setTimeout(() => l.classList.add('visible'), i * 80));
             } else {
@@ -34,6 +37,7 @@ function initVideoScrub() {
             }
         }
     });
+
     scrubInitialized = true;
 }
 
@@ -45,7 +49,6 @@ if (video) {
     setTimeout(initVideoScrub, 3000);
 }
 
-// === ДАННЫЕ КОМПОНЕНТОВ ===
 const componentData = {
     crystal: { number: '01', title: 'Sapphire Crystal Dome', desc: 'Synthesized at 2,000°C from ultra-pure alumina crystal — second only to diamond in mineral hardness. The profile eliminates optical distortion while dual anti-reflective coating guarantees legibility in any sunlight.', specs: [['Hardness','9 Mohs'],['Thickness','2.2 mm'],['Clarity','99.4% Transmittance']], features: ['Impervious to scratches from granite, quartz, and metal edges','Dual-side vacuum AR coating eliminates 96% surface glare','Hand-chamfered perimeter seam flush with titanium bezel'] },
     bezel: { number: '02', title: 'Tachymeter Bezel', desc: 'Precision-milled black ceramic bezel with laser-etched tachymeter scale. Each numeral is filled with luminescent compound for low-light readability.', specs: [['Material','Black Ceramic'],['Scale','Tachymeter'],['Rotation','Fixed']], features: ['Scratch-resistant ceramic construction','Laser-etched markings filled with SuperLuminova','Integrated seamlessly with case architecture'] },
@@ -55,7 +58,6 @@ const componentData = {
     caseback: { number: '06', title: 'Exhibition Caseback', desc: 'Screwed sapphire exhibition caseback reveals the decorated movement. Côtes de Genève finishing and perlage visible through the crystal.', specs: [['Material','Sapphire Crystal'],['Attachment','Screw-down'],['View','Full Skeleton']], features: ['AR-coated sapphire for distortion-free viewing','Triple gasket water seal','Engraved serial number and CHRONOS emblem'] }
 };
 
-// === БЕЗОПАСНАЯ вставка (без innerHTML с данными) ===
 function updateComponentInfo(part) {
     const data = componentData[part];
     if (!data) return;
@@ -88,7 +90,6 @@ function updateComponentInfo(part) {
     });
 }
 
-// === КОМПОНЕНТЫ ===
 document.querySelectorAll('.component-item').forEach(item => {
     item.addEventListener('click', () => {
         document.querySelectorAll('.component-item').forEach(i => i.classList.remove('active'));
@@ -96,6 +97,7 @@ document.querySelectorAll('.component-item').forEach(item => {
         updateComponentInfo(item.dataset.part);
     });
 });
+
 document.querySelectorAll('.part-label').forEach(label => {
     label.addEventListener('click', () => {
         const part = label.dataset.part;
@@ -104,7 +106,6 @@ document.querySelectorAll('.part-label').forEach(label => {
     });
 });
 
-// === ТАБЫ SPECS ===
 document.querySelectorAll('.spec-tab').forEach(tab => {
     tab.addEventListener('click', () => {
         document.querySelectorAll('.spec-tab').forEach(t => t.classList.remove('active'));
@@ -115,7 +116,6 @@ document.querySelectorAll('.spec-tab').forEach(tab => {
     });
 });
 
-// === НАВИГАЦИЯ (без onclick в HTML) ===
 document.querySelectorAll('.nav-pill').forEach(link => {
     link.addEventListener('click', (e) => {
         e.preventDefault();
@@ -123,6 +123,7 @@ document.querySelectorAll('.nav-pill').forEach(link => {
         if (target) target.scrollIntoView({ behavior: 'smooth' });
     });
 });
+
 document.querySelectorAll('[data-scroll-to]').forEach(btn => {
     btn.addEventListener('click', () => {
         const target = document.getElementById(btn.dataset.scrollTo);
@@ -130,7 +131,6 @@ document.querySelectorAll('[data-scroll-to]').forEach(btn => {
     });
 });
 
-// === АКТИВНАЯ ССЫЛКА ПРИ СКРОЛЛЕ (оптимизировано через rAF) ===
 const sections = document.querySelectorAll('.section');
 let ticking = false;
 window.addEventListener('scroll', () => {
@@ -145,6 +145,5 @@ window.addEventListener('scroll', () => {
     });
 });
 
-// === BACK TO TOP ===
 document.querySelector('.back-to-top').addEventListener('click', () =>
     window.scrollTo({ top: 0, behavior: 'smooth' }));
