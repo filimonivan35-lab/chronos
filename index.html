@@ -8,7 +8,19 @@
     <meta name="theme-color" content="#000000">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.yastatic.net https://*.yandex.net; media-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';">
+
+    <!-- CSP расширен для Яндекс.Браузера -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' https://cdnjs.cloudflare.com https://*.yandex.net https://*.yastatic.net https://*.ya.ru;
+        style-src 'self' https://fonts.googleapis.com 'unsafe-inline' https://*.yandex.net https://*.yastatic.net;
+        font-src 'self' https://fonts.gstatic.com;
+        img-src 'self' data: blob: https:;
+        media-src 'self';
+        base-uri 'self';
+        form-action 'self';
+        object-src 'none';">
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
