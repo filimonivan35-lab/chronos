@@ -26,7 +26,9 @@ function initVideoScrub() {
         invalidateOnRefresh: true,
         onUpdate: (self) => {
             const t = self.progress * video.duration;
-            if (!isNaN(t) && isFinite(t)) video.currentTime = t;
+            if (!isNaN(t) && isFinite(t)) {
+                video.currentTime = t;
+            }
 
             if (self.progress > 0.35) {
                 partLabels.classList.add('visible');
